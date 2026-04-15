@@ -17,14 +17,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 
-class MainViewModel : ViewModel() {
-    var text by mutableStateOf("")
-    var repetitions by mutableStateOf("")
-    var message by mutableStateOf("Hello World!")
-}
 
 class MainActivity : ComponentActivity() {
 
@@ -47,7 +41,7 @@ fun GreetingScreenStateful(viewModel: MainViewModel = viewModel()) {
         if (result.resultCode == Activity.RESULT_OK) {
             val returnedMessage = result.data?.getStringExtra("byeMessage")
             if (!returnedMessage.isNullOrEmpty()) {
-                viewModel.message = returnedMessage
+                viewModel.updateMessage(returnedMessage)
             }
         }
     }
@@ -56,8 +50,8 @@ fun GreetingScreenStateful(viewModel: MainViewModel = viewModel()) {
         message = viewModel.message,
         text = viewModel.text,
         repetitions = viewModel.repetitions,
-        onTextChange = { viewModel.text = it },
-        onRepetitionsChange = { viewModel.repetitions = it },
+        onTextChange = { viewModel.updateText(it) },
+        onRepetitionsChange = { viewModel.updateRepetitions(it) },
         onGoToByeScreen = {
             val intent = Intent(context, Activity2::class.java)
             intent.putExtra("text", viewModel.text)

@@ -12,24 +12,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 
-class GoodbyeViewModel : ViewModel() {
-    var message by mutableStateOf("")
-        private set
-
-    fun initialize(text: String, repetitions: Int) {
-        if (message.isEmpty()) {
-            message = buildString {
-                repeat(repetitions) {
-                    append(text)
-                    append(" ")
-                }
-            }.trim()
-        }
-    }
-}
 
 class Activity2 : ComponentActivity() {
 
