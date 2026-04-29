@@ -20,7 +20,11 @@ app/src/main/java/com/example/myapplication3v2/
 ├── MainActivity.kt         ← Pantalla principal (UI only)
 ├── MainViewModel.kt        ← ViewModel de la pantalla principal [NOU]
 ├── Activity2.kt            ← Pantalla de comiat (UI only)
-└── GoodbyeViewModel.kt     ← ViewModel de la pantalla de comiat [NOU]
+├── GoodbyeViewModel.kt     ← ViewModel de la pantalla de comiat [NOU]
+└── ui/theme/
+    ├── Color.kt            ← Paleta de colors Material3
+    ├── Theme.kt            ← Configuració del tema de l'aplicació
+    └── Type.kt             ← Tipografia
 ```
 
 ---
@@ -138,14 +142,53 @@ Gràcies al ViewModel, l'estat de l'aplicació **sobreviu a la rotació del disp
 
 ---
 
+### 6. Millores visuals de la UI
+
+S'ha redissenyat la interfície per donar-li una identitat pròpia, mantenint intacta tota la lògica de negoci i l'arquitectura MVVM.
+
+**Canvis aplicats a `MainActivity.kt`:**
+- Layout basat en **`Card`** amb elevació i cantonades arrodonides per agrupar els camps d'entrada.
+- Labels explícits sobre cada camp (`Text a repetir`, `Nombre de repeticions`).
+- Botó de navegació d'amplada completa amb forma arrodonida (`Continuar →`).
+- El missatge de retorn es mostra amb `headlineLarge` a la part superior.
+- Subtítol descriptiu sota el missatge principal.
+
+**Canvis aplicats a `Activity2.kt`:**
+- El resultat es mostra dins d'una **`Card`** amb padding interior centrat.
+- Títol `Resultat` per contextualitzar la pantalla.
+- Botó de retorn com a `OutlinedButton` (`← Tornar`) per diferenciar-lo visualment de l'acció principal.
+
+**Canvis aplicats al tema (`ui/theme/`):**
+- `MINIACT3Theme` s'aplica explícitament a totes dues pantalles via `Scaffold`.
+- Els camps `OutlinedTextField` utilitzen els colors del tema (`focusedBorderColor`, `cursorColor`) per coherència visual.
+
+```
+Pantalla Principal                  Pantalla de Resultat
+┌─────────────────────┐             ┌─────────────────────┐
+│   Hello World!      │             │      Resultat        │
+│   Introdueix...     │             │  ┌───────────────┐   │
+│  ┌───────────────┐  │    ────►    │  │  Adéu Adéu   │   │
+│  │ Text a rep..  │  │             │  │  Adéu ...    │   │
+│  │ [____________]│  │             │  └───────────────┘   │
+│  │ Num. repetic. │  │             │                      │
+│  │ [____________]│  │             │  [  ← Tornar  ]      │
+│  └───────────────┘  │             └─────────────────────┘
+│  [  Continuar →  ]  │
+└─────────────────────┘
+```
+
+---
+
 ## Resum de fitxers modificats
 
 | Fitxer | Operació | Descripció |
 |---|---|---|
 | `MainViewModel.kt` | **CREAT** | ViewModel de la pantalla principal amb `private set` |
 | `GoodbyeViewModel.kt` | **CREAT** | ViewModel de la pantalla de comiat amb lògica `initialize()` |
-| `MainActivity.kt` | **MODIFICAT** | Eliminada la classe `MainViewModel`, actualitzades crides a funcions d'update |
-| `Activity2.kt` | **MODIFICAT** | Eliminada la classe `GoodbyeViewModel`, eliminat import `ViewModel` |
+| `MainActivity.kt` | **MODIFICAT** | Eliminada la classe `MainViewModel`, layout redissenyat amb `Card` i `Scaffold` |
+| `Activity2.kt` | **MODIFICAT** | Eliminada la classe `GoodbyeViewModel`, layout redissenyat amb `Card` i `OutlinedButton` |
+| `ui/theme/Color.kt` | **MODIFICAT** | Paleta de colors estàndard Material3 |
+| `ui/theme/Theme.kt` | **MODIFICAT** | Tema aplicat explícitament a totes dues pantalles |
 
 ---
 
@@ -158,3 +201,4 @@ Gràcies al ViewModel, l'estat de l'aplicació **sobreviu a la rotació del disp
 - ✅ State Hoisting (Stateful/Stateless)
 - ✅ Un fitxer `.kt` per classe (SRP)
 - ✅ Lògica de negoci fora de composables (no es criden funcions que modifiquin l'estat directament al cos d'un `@Composable`)
+- ✅ UI redissenyada amb `Card`, `Scaffold` i `OutlinedButton` per coherència visual
